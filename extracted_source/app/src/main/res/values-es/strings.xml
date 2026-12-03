@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">iCall 27</string>
+    <string name="nav_favorites">Favoritos</string>
+    <string name="nav_recents">Recientes</string>
+    <string name="nav_contacts">Contactos</string>
+    <string name="nav_keypad">Teclado</string>
+    <string name="title_favorites">Favoritos</string>
+    <string name="title_recents">Recientes</string>
+    <string name="title_contacts">Contactos</string>
+    <string name="title_keypad">Teclado</string>
+    <string name="title_settings">Ajustes</string>
+    <string name="title_voicemail">Buzón</string>
+    <string name="action_call">Llamar</string>
+    <string name="action_end_call">Colgar</string>
+    <string name="action_answer">Contestar</string>
+    <string name="action_decline">Rechazar</string>
+    <string name="action_remind_me">Recordar</string>
+    <string name="action_message">Mensaje</string>
+    <string name="action_emergency">Emergencia</string>
+    <string name="action_search">Buscar</string>
+    <string name="recents_all">Todas</string>
+    <string name="recents_missed">Perdidas</string>
+</resources>

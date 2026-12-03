@@ -1,0 +1,17 @@
+# iCall 27 — Android Permissions & System Roles
+
+iCall 27 requests only the permissions required for each feature and presents clear in-app Liquid Glass explanation cards whenever a permission has not yet been granted. Broad external-storage permissions (`READ_EXTERNAL_STORAGE`, `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`) are intentionally omitted in favor of the Android Photo Picker (`ActivityResultContracts.PickVisualMedia`).
+
+| Permission / Role | When Requested | Purpose | Behavior When Denied |
+| --- | --- | --- | --- |
+| `CALL_PHONE` | Onboarding or placing a direct carrier call / USSD request | Initiates calls directly via `TelecomManager.placeCall` or `ACTION_CALL`, and sends USSD/MMI requests. | Falls back gracefully to `ACTION_DIAL` (opens dialer pre-filled) or the in-app USSD notice dialog. |
+| `READ_PHONE_STATE` | When inspecting SIM cards or emergency status | Reads active SIM subscription slot labels and carrier names via `SubscriptionManager`. | Falls back safely to standard `SIM 1` / `SIM 2` labels. |
+| `READ_CONTACTS` | Onboarding or clicking **Sync** in Contacts | Reads device contacts into local Room storage for fast T9 dialing and caller identification. | Contacts tab shows an inline **Grant** glass card; manual contacts and T9 dialing continue working locally. |
+| `WRITE_CONTACTS` | Only when syncing edits back to system contacts (optional) | Allows saving edited contacts locally and exporting standard `.vcf` files. | All contact edits still persist reliably in iCall 27's local Room database. |
+| `READ_CALL_LOG` | Onboarding or syncing Recents | Imports recent device call log entries grouped by day with SIM & duration badges. | Recents tab displays an inline **Grant** card while keeping calls placed inside iCall 27 visible. |
+| `RECORD_AUDIO` | Onboarding or In-Call audio features | Required by Android Telecom/microphone foreground service when managing active voice or opt-in transcription. | Mute/speaker routing continues via Telecom while recording/transcription remains disabled. |
+| `POST_NOTIFICATIONS` (API 33+) | Onboarding or active call / reminder scheduling | Displays ongoing active call notification, grouped missed-call notifications with Call/Message actions, silent screened-call summaries, and callback reminders. | App functions without alerts; missed calls remain visible inside the Recents tab badge. |
+| `USE_BIOMETRIC` | When enabling Biometric Lock in Settings | Protects the Recents and Contacts tabs with `BiometricPrompt` (fingerprint, face, or device PIN). | Biometric switch stays off unless device lock/biometric hardware is enrolled. |
+| `VIBRATE` & `WAKE_LOCK` | Normal install-time permissions | Powers tactile DTMF/spring feedback, vibrate-on-connect, and ear proximity screen dimming (`PROXIMITY_SCREEN_OFF_WAKE_LOCK`) during calls. | Handled automatically by Android; proximity dimming can be toggled off in Settings. |
+| `ROLE_DIALER` (`InCallService`) | Onboarding CTA or Settings -> Default Phone App | Enables iCall 27's full-screen `InCallActivity`, lock-screen answering, audio route switching, hold/swap/merge, and quick-reply decline. | Non-default mode launches Android's carrier dialer when placing calls. |
+| `ROLE_CALL_SCREENING` (`CallScreeningService`) | Settings -> Block & Spam | Enables real-time background screening against block rules, wildcard prefixes (`140*`), Favorites-Only DND, and heuristic/AI spam scoring. | Manual block list and spam hints inside Keypad/Recents continue to function. |

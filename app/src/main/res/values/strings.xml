@@ -1,0 +1,84 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en" tools:ignore="MissingTranslation">
+    <string name="app_name">iCall 27</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_recents">Recents</string>
+    <string name="nav_contacts">Contacts</string>
+    <string name="nav_keypad">Keypad</string>
+
+    <string name="title_favorites">Favorites</string>
+    <string name="title_recents">Recents</string>
+    <string name="title_contacts">Contacts</string>
+    <string name="title_keypad">Keypad</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_voicemail">Voicemail</string>
+
+    <string name="action_call">Call</string>
+    <string name="action_end_call">End Call</string>
+    <string name="action_answer">Answer</string>
+    <string name="action_decline">Decline</string>
+    <string name="action_remind_me">Remind Me</string>
+    <string name="action_message">Message</string>
+    <string name="action_emergency">Emergency</string>
+    <string name="action_add_contact">Add Contact</string>
+    <string name="action_add_to_contacts">Add to Contacts</string>
+    <string name="action_delete_digit">Delete digit</string>
+    <string name="action_clear_all">Clear All</string>
+    <string name="action_search">Search</string>
+    <string name="action_search_contacts">Search contacts or numbers</string>
+    <string name="action_import_contacts">Sync Device Contacts</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_grant">Grant</string>
+    <string name="action_skip">Skip for now</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_share">Share</string>
+    <string name="action_block">Block</string>
+    <string name="action_unblock">Unblock</string>
+
+    <string name="recents_all">All</string>
+    <string name="recents_missed">Missed</string>
+    <string name="recents_empty_title">No Recent Calls</string>
+    <string name="recents_empty_subtitle">Calls you place, receive, or screen will appear here grouped by day.</string>
+
+    <string name="favorites_empty_title">No Favorites Yet</string>
+    <string name="favorites_empty_subtitle">Pin your closest people for instant one-tap calling and speed dial.</string>
+
+    <string name="contacts_empty_title">No Matching Contacts</string>
+    <string name="contacts_empty_subtitle">Try another name, company, or phone number, or add a new contact.</string>
+
+    <string name="incall_status_calling">Calling…</string>
+    <string name="incall_status_ringing">Ringing…</string>
+    <string name="incall_status_on_hold">On Hold</string>
+    <string name="incall_status_ended">Call Ended</string>
+    <string name="incall_speaker">Speaker</string>
+    <string name="incall_mute">Mute</string>
+    <string name="incall_keypad">Keypad</string>
+    <string name="incall_add_call">Add Call</string>
+    <string name="incall_hold">Hold</string>
+    <string name="incall_swap">Swap</string>
+    <string name="incall_merge">Merge</string>
+    <string name="incall_contacts">Contacts</string>
+
+    <string name="shortcut_keypad_long">Open Dialer Keypad</string>
+    <string name="shortcut_favorites_long">Open Speed Favorites</string>
+    <string name="shortcut_redial_short">Last Called</string>
+    <string name="shortcut_redial_long">Call Last Number</string>
+
+    <string name="widget_favorites_label">iCall 27 Favorites</string>
+    <string name="widget_single_contact_label">Quick Call Widget</string>
+    <string name="tile_screening_label">Call Screening</string>
+
+    <string name="permission_contacts_title">Contacts Access</string>
+    <string name="permission_contacts_desc">Allow iCall 27 to read your device contacts for caller ID and T9 dialing.</string>
+    <string name="permission_calllog_title">Call Log Access</string>
+    <string name="permission_calllog_desc">Sync system call history into your Recents timeline.</string>
+    <string name="permission_phone_title">Phone &amp; Calling</string>
+    <string name="permission_phone_desc">Place direct carrier calls, send USSD codes, and inspect SIM lines.</string>
+    <string name="permission_audio_title">Microphone Access</string>
+    <string name="permission_audio_desc">Used only for opt-in on-call recording or voice transcription.</string>
+    <string name="permission_notifications_title">Notifications</string>
+    <string name="permission_notifications_desc">Show missed-call alerts, screened-call summaries, and callback reminders.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "iCall 27",
+  "description": "Liquid-glass dialer, contacts, recents, favorites, and in-call phone experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

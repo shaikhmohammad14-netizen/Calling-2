@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="shortcut_keypad"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_monochrome"
+        android:shortcutShortLabel="@string/nav_keypad"
+        android:shortcutLongLabel="@string/shortcut_keypad_long">
+        <intent
+            android:action="com.example.ACTION_OPEN_KEYPAD"
+            android:targetPackage="com.aistudio.icall27.kmpzxq"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_favorites"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_monochrome"
+        android:shortcutShortLabel="@string/nav_favorites"
+        android:shortcutLongLabel="@string/shortcut_favorites_long">
+        <intent
+            android:action="com.example.ACTION_OPEN_FAVORITES"
+            android:targetPackage="com.aistudio.icall27.kmpzxq"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_last_called"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_monochrome"
+        android:shortcutShortLabel="@string/shortcut_redial_short"
+        android:shortcutLongLabel="@string/shortcut_redial_long">
+        <intent
+            android:action="com.example.ACTION_REDIAL_LAST"
+            android:targetPackage="com.aistudio.icall27.kmpzxq"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+</shortcuts>
