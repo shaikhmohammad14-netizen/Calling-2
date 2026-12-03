@@ -1,0 +1,60 @@
+
+name: Extract iCall 27 Dialer Role Fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract Dialer Role Fix ZIP
+        shell: bash
+        run: |
+          ZIP_FILE="iCall27-Dialer-Role-Manifest-Fix-source.zip"
+
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "ERROR: Upload this ZIP to repository root:"
+            echo "$ZIP_FILE"
+            echo "Available ZIP files:"
+            find . -maxdepth 1 -iname "*.zip"
+            exit 1
+          fi
+
+          mkdir -p extracted_source
+          unzip -q "$ZIP_FILE" -d extracted_source
+
+          test -f extracted_source/settings.gradle.kts
+          test -f extracted_source/app/build.gradle.kts
+          test -f extracted_source/app/src/main/AndroidManifest.xml
+
+      - name: Copy Android project
+        run: |
+          rsync -a \
+            --exclude=".git/" \
+            --exclude=".github/" \
+            extracted_source/ ./
+
+      - name: Verify corrected manifest
+        run: |
+          grep -n "IN_CALL_SERVICE_RINGING" \
+            app/src/main/AndroidManifest.xml
+
+      - name: Commit extracted source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          git diff --cached --quiet || \
+            git commit -m "Apply iCall 27 dialer role fix"
+
+          git push
